@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Nuevo Empleado</title></head>
+<body>
+    <h2>Crear Empleado</h2>
+
+    <form th:action="@{/empleados/nuevo}" th:object="${empleado}" method="post">
+        <div>
+            <label>Cedula</label>
+            <input type="text" th:field="*{cedula}"/>
+            <span style="color:red" th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}"></span>
+        </div>
+        <div>
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombre}"/>
+            <span style="color:red" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+        </div>
+
+        <div>
+            <label>Puesto</label>
+            <input type="text" th:field="*{puesto}"/>
+            <span style="color:red" th:if="${#fields.hasErrors('puesto')}" th:errors="*{puesto}"></span>
+        </div>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a th:href="@{/empleados}">Volver</a>
+</body>
+</html>

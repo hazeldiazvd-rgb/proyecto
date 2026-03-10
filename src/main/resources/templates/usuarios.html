@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Usuarios</title></head>
+<body>
+    <h2>Lista de Usuarios</h2>
+    <a th:href="@{/home}">Volver</a>
+    <a th:href="@{/usuarios/nuevo}">Nuevo Usuario</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit">Salir</button>
+        </form>
+
+    <table border="1" style="margin-top:10px;">
+        <tr><th>ID</th><th>NombreUsuario</th><th>Rol</th><th>Habilitado?</th></tr>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.rol}"></td>
+             <td th:text="${u.enabled}"></td>
+        </tr>
+    </table>
+</body>
+</html> 
